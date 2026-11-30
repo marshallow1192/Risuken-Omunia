@@ -29,7 +29,7 @@
           <p class="kicker">CLASSICAL MECHANICS</p>
           <h1>連成振動</h1>
           <p class="hero-en" lang="en">Coupled Oscillations</p>
-          <p class="hero-copy">ばねでつながれた2つの質点。その運動を2つの固有モードに分け、うなりやエネルギー保存を観察します。</p>
+          <p class="hero-copy">ばねでつながれた2つの質点。片方だけを引いて離したとき、もう片方はどう動くでしょうか。2つの振動の重ね合わせから、その動きを求めます。</p>
           <a class="primary-link" href="#experiment">シミュレーションへ <span aria-hidden="true">↓</span></a>
         </div>
         <figure class="hero-figure">
@@ -56,87 +56,127 @@
 
       <section class="lesson-section" id="equations">
         <h2>運動方程式</h2>
-        <p>質量 \(m\) の2質点が、固定壁の間を水平に運動します。外側のばね定数は左右とも \(k\)、中央は \(k_c\)。摩擦と外力はありません。各質点の平衡位置からの変位を \(x_1,x_2\) とし、右向きを正とします。結合ばねの伸びは \(x_2-x_1\)、運動量は \(p_i=m\dot x_i\) です。</p>
+        <p>2つの質点がつり合って静止する位置を、それぞれの変位の基準にします。その位置からのずれは右向きを正、左向きを負として、質点1と2の変位を \(x_1,x_2\) と書きます。たとえば質点2だけを右に引くと、中央のばねが伸びます。同じ距離だけ両方を右に動かすと、中央のばねの長さは変わりません。その伸びを式にしたものが \(x_2-x_1\) です。</p>
+        <p>質点の質量はともに \(m\)、外側のばね定数は \(k\)、中央のばね定数は \(k_c\) です。摩擦は無視します。ばねが元の長さに戻ろうとする力を、ニュートンの運動方程式「質量 × 加速度 ＝ 力」に入れます。文字の上の点は時間での微分を表し、\(\dot x_1\) は速度、\(\ddot x_1\) は加速度です。</p>
         <div class="equation-grid">
-          <div class="equation"><h3>各質点に働く力</h3>
+          <div class="equation"><h3>質点ごとに書く</h3>
             \[\begin{aligned}
             m\ddot{x}_1&=-kx_1+k_c(x_2-x_1),\\
             m\ddot{x}_2&=-kx_2-k_c(x_2-x_1).
             \end{aligned}\]
+            <p>中央のばねが伸びたとき、質点1は右に、質点2は左に引かれます。そのため、右辺の第2項は互いに逆の符号になります。</p>
           </div>
-          <div class="equation"><h3>行列表現</h3>
-            \[\begin{aligned}M\ddot{\boldsymbol x}+K\boldsymbol x&=0,\qquad M=mI,\\
-            K&=\begin{pmatrix}k+k_c&-k_c\\-k_c&k+k_c\end{pmatrix}.\end{aligned}\]
+          <div class="equation"><h3>2本の式をまとめて書く</h3>
+            \[\begin{aligned}
+            \boldsymbol x&=\begin{pmatrix}x_1\\x_2\end{pmatrix},\quad
+            M=\begin{pmatrix}m&0\\0&m\end{pmatrix},\\
+            K&=\begin{pmatrix}k+k_c&-k_c\\-k_c&k+k_c\end{pmatrix},\\
+            M\ddot{\boldsymbol x}+K\boldsymbol x&=\boldsymbol 0.
+            \end{aligned}\]
+            <p>力の項を左辺に移すと、第1式の変位の項は \((k+k_c)x_1-k_c x_2\) です。この2つの係数が \(K\) の1行目になります。2行目は第2式から同じように読み取れます。</p>
           </div>
         </div>
-        <p class="muted">剛性行列 \(K\) の非対角項 \(-k_c\) が、もう一方の質点の変位を式に結びつけます。SI 単位を用い、\(m,k>0,\ k_c\ge0\) とします。</p>
+        <p>以下では \(m>0,\ k>0,\ k_c\ge 0\) とします。両方の加速度に同じ \(m\) がかかるので、運動方程式を \(m\ddot{\boldsymbol x}+K\boldsymbol x=\boldsymbol 0\) と書けます。</p>
       </section>
 
       <section class="lesson-section" id="solution">
         <h2>\(K\) の対角化と一般解</h2>
-        <p>連立方程式 \(m\ddot{\boldsymbol x}+K\boldsymbol x=0\) を、座標変換で2本の独立した方程式にします。両質点の質量が等しく \(M=mI\) なので、剛性行列 \(K\) の固有ベクトルを使えば、変換後も質量行列は \(mI\) です。</p>
+        <p>質点1の式には \(x_2\) が、質点2の式には \(x_1\) が入っています。そこで、2つの質点が「一緒に動く成分」と「逆向きに動く成分」に分けてみます。なぜこの2通りに分けると解けるのかは、\(K\) を調べると分かります。</p>
         <ol class="worked-steps">
           <li>
-            <h3>剛性行列の固有値を求める</h3>
-            <p>\(K\boldsymbol e=\kappa\boldsymbol e\) を満たす基底を探します。\(\kappa\) は剛性の固有値で、単位は \(\mathrm{N/m}\) です。</p>
+            <h3>力が変位と同じ直線上にある動き方を探す</h3>
+            <p>変位を縦に並べた \(\boldsymbol x\) に対し、力を縦に並べたものは \(-K\boldsymbol x\) です。ある変位の組 \(\boldsymbol e\ne\boldsymbol 0\) に \(K\) をかけた結果が、その組の定数倍ならどうでしょう。この動き方では力も同じ成分比をもちます。こういう \(\boldsymbol e\) を<strong>固有ベクトル</strong>、何倍になるかを表す \(\kappa\) を<strong>固有値</strong>と呼びます。</p>
+            <p>式では \(K\boldsymbol e=\kappa\boldsymbol e\) です。移項した \((K-\kappa I)\boldsymbol e=\boldsymbol 0\) がゼロ以外の解を持つ条件は、左辺の行列の行列式が0になることです。\(I\) はベクトルをそのまま返す単位行列です。</p>
             <div class="equation">\[
               \begin{aligned}
-              \det(K-\kappa I)
-                &=(k+k_c-\kappa)^2-k_c^2\\
-                &=(k-\kappa)(k+2k_c-\kappa).
+              0&=\det(K-\kappa I)\\
+               &=(k+k_c-\kappa)^2-k_c^2\\
+               &=(k-\kappa)(k+2k_c-\kappa).
               \end{aligned}
             \]</div>
-            <p>行列式を0にすると \(\kappa_+=k\)、\(\kappa_-=k+2k_c\) を得ます。\(k_c>0\) のとき、\((K-kI)\boldsymbol e_+=0\) の第1行から \(e_{+,1}=e_{+,2}\)、\((K-(k+2k_c)I)\boldsymbol e_-=0\) の第1行から \(e_{-,1}=-e_{-,2}\) です。それぞれ長さを1にそろえます。</p>
+            <p>\(k_c>0\) なら2つの異なる値が出ます。それぞれを元の式の1行目に戻し、\(\boldsymbol e\) の成分 \(e_1,e_2\) の比を調べます。</p>
             <div class="mode-grid">
-              <article class="mode-card plus"><h3>同位相</h3>
-                <div class="math-scroll">\[\boldsymbol e_+=\tfrac{1}{\sqrt2}\begin{pmatrix}1\\1\end{pmatrix}.\]</div>
-                <p>2質点の変位が等しく、結合ばねは伸縮しません。</p>
+              <article class="mode-card plus"><h3>同位相（＋）</h3>
+                <p>\(\kappa_+=k\) のとき、\(k_c(e_1-e_2)=0\)。両方が同じ向きに同じ距離だけ動きます。</p>
+                <div class="math-scroll">\[\boldsymbol e_+=\frac1{\sqrt2}\begin{pmatrix}1\\1\end{pmatrix}.\]</div>
               </article>
-              <article class="mode-card minus"><h3>逆位相</h3>
-                <div class="math-scroll">\[\boldsymbol e_-=\tfrac{1}{\sqrt2}\begin{pmatrix}1\\-1\end{pmatrix}.\]</div>
-                <p>2質点の変位が逆向きで、結合ばねも復元力を生みます。</p>
+              <article class="mode-card minus"><h3>逆位相（−）</h3>
+                <p>\(\kappa_-=k+2k_c\) のとき、\(-k_c(e_1+e_2)=0\)。両方が逆向きに同じ距離だけ動きます。</p>
+                <div class="math-scroll">\[\boldsymbol e_-=\frac1{\sqrt2}\begin{pmatrix}1\\-1\end{pmatrix}.\]</div>
               </article>
             </div>
-            <p>\(k_c=0\) では \(K=kI\) なので、すべての方向が固有ベクトルです。この場合も比較のために上の直交基底を使えます。</p>
+            <p>\((1,1)\) も \((1,-1)\) も長さは \(\sqrt2\) です。式の \(1/\sqrt2\) は、その長さを1にそろえるためのものです。\(k_c=0\) では \(K=kI\) となり、どの方向にも同じ \(k\) がかかります。このときも上の2方向を使えます。</p>
           </li>
           <li>
-            <h3>固有ベクトルを列に並べて対角化する</h3>
-            <p>\(U=(\boldsymbol e_+\ \boldsymbol e_-)\) とおきます。列は互いに直交する単位ベクトルなので \(U^{-1}=U^T\) です。固有ベクトルの式を列ごとに並べると \(KU=UD\) となります。</p>
+            <h3>対角化して、それぞれの振動の速さを求める</h3>
+            <p>2つの固有ベクトルを列に並べた行列を \(U\) とします。列は長さ1で互いに直角なので、行と列を入れ替えた \(U^T\) を左からかけると \(U^TU=I\) です。\(KU\) の各列には対応する固有値がかかるので、次の等式が成り立ちます。</p>
             <div class="equation">\[
               \begin{aligned}
               U&=\frac1{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix},\\
-              U^TKU&=D=\begin{pmatrix}k&0\\0&k+2k_c\end{pmatrix}.
+              KU&=U\begin{pmatrix}k&0\\0&k+2k_c\end{pmatrix},\\
+              U^TKU&=\begin{pmatrix}k&0\\0&k+2k_c\end{pmatrix}.
               \end{aligned}
             \]</div>
-            <p>\(\boldsymbol x=U\boldsymbol q\) を元の式に入れ、左から \(U^T\) をかけます。\(U\) は時間に依存しないので、\(\ddot{\boldsymbol x}=U\ddot{\boldsymbol q}\) です。</p>
+            <p>これが \(K\) の対角化です。同位相の動きがどれだけ含まれるかを \(q_+\)、逆位相の動きがどれだけ含まれるかを \(q_-\) と書くと、全体の変位は次の和です。\(q_+,q_-\) はどちらも、時間とともに変わる長さです。</p>
+            <div class="equation">\[
+              \boldsymbol x=q_+\boldsymbol e_++q_-\boldsymbol e_-
+                     =U\begin{pmatrix}q_+\\q_-\end{pmatrix}.
+            \]</div>
+            <p>この列ベクトル \((q_+,q_-)^T\) を \(\boldsymbol q\) と書きます。\(U\) は一定なので、\(\boldsymbol x=U\boldsymbol q\) を2回微分すると \(\ddot{\boldsymbol x}=U\ddot{\boldsymbol q}\) です。これらを運動方程式に入れ、左から \(U^T\) をかけます。</p>
             <div class="equation">\[
               \begin{aligned}
-              mU\ddot{\boldsymbol q}+KU\boldsymbol q&=0,\\
-              m\ddot{\boldsymbol q}+D\boldsymbol q&=0,\\
-              \ddot q_\pm+\omega_\pm^2 q_\pm&=0,\qquad
-              \omega_\pm^2=\kappa_\pm/m.
+              mU\ddot{\boldsymbol q}+KU\boldsymbol q&=\boldsymbol 0,\\
+              m\ddot{\boldsymbol q}+(U^TKU)\boldsymbol q&=\boldsymbol 0.
               \end{aligned}
             \]</div>
-            <p>この段階で初めて、各成分が単振動だと分かります。表の固有値 \(\lambda_\pm\) は \(M^{-1}K\) の固有値で、\(\lambda_\pm=\omega_\pm^2=\kappa_\pm/m\) です。</p>
+            <p>対角成分だけが残ったので、1行目には \(q_+\) だけ、2行目には \(q_-\) だけが現れます。どちらも1個のばね振り子と同じ形です。</p>
+            <div class="equation">\[
+              \begin{aligned}
+              m\ddot q_+ + kq_+ &=0, &\omega_+&=\sqrt{k/m},\\
+              m\ddot q_- + (k+2k_c)q_- &=0, &\omega_-&=\sqrt{(k+2k_c)/m}.
+              \end{aligned}
+            \]</div>
+            <p>\(\omega\) は振動の速さを表す角振動数で、1往復の時間は \(2\pi/\omega\) です。逆位相のときは中央のばねも伸縮するため、\(k_c>0\) ならこちらが速く振動します。</p>
           </li>
           <li>
-            <h3>初期変位と初速度を写し、元の座標へ戻す</h3>
-            <p>\(\boldsymbol q=U^T\boldsymbol x\) と \(\dot{\boldsymbol q}=U^T\dot{\boldsymbol x}\) を時刻0で使います。各モードは、初期変位を余弦の係数、初速度を \(\omega_\pm\) で割った値を正弦の係数に持ちます。</p>
-            <div class="equation main-equation">\[
+            <h3>2つの単振動を重ねて、質点の一般解を作る</h3>
+            <p>まず \(q_+,q_-\) をそれぞれ書きます。単振動の式 \(\ddot q=-\omega^2q\) では、余弦も正弦も2回微分すると元の関数の \(-\omega^2\) 倍になります。その2つを組み合わせると、出発時の変位と速度を自由に選べます。4つの定数 \(A_+,B_+,A_-,B_-\) はここでは自由に選べます。</p>
+            <div class="equation">\[
               \begin{aligned}
-              q_\pm(t)&=A_\pm\cos(\omega_\pm t)+B_\pm\sin(\omega_\pm t),\\
-              A_\pm&=\frac{x_{10}\pm x_{20}}{\sqrt2},\\
-              B_\pm&=\frac{v_{10}\pm v_{20}}{\sqrt2\,\omega_\pm},\\
-              x_1(t)&=\frac{q_+(t)+q_-(t)}{\sqrt2},\\
-              x_2(t)&=\frac{q_+(t)-q_-(t)}{\sqrt2}.
+              q_+(t)&=A_+\cos(\omega_+t)+B_+\sin(\omega_+t),\\
+              q_-(t)&=A_-\cos(\omega_-t)+B_-\sin(\omega_-t).
               \end{aligned}
             \]</div>
-            <p>初期変位と初速度が同じ固有ベクトルに沿うなら、その1モードだけが励起されます。片側だけを変位させて離すと、その初期変位には両方の固有ベクトルの成分が含まれます。</p>
+            <p>次に \(\boldsymbol x=q_+\boldsymbol e_++q_-\boldsymbol e_-\) を成分ごとに読みます。質点1には同位相と逆位相の成分がどちらも正の符号で入り、質点2では逆位相の成分だけが負の符号で入ります。</p>
+            <div class="equation main-equation">\[
+              \begin{aligned}
+              x_1(t)&=\frac{q_+(t)+q_-(t)}{\sqrt2}\\
+                &=\frac{A_+\cos(\omega_+t)+B_+\sin(\omega_+t)}{\sqrt2}\\
+                &\quad+\frac{A_-\cos(\omega_-t)+B_-\sin(\omega_-t)}{\sqrt2},\\[4pt]
+              x_2(t)&=\frac{q_+(t)-q_-(t)}{\sqrt2}\\
+                &=\frac{A_+\cos(\omega_+t)+B_+\sin(\omega_+t)}{\sqrt2}\\
+                &\quad-\frac{A_-\cos(\omega_-t)+B_-\sin(\omega_-t)}{\sqrt2}.
+              \end{aligned}
+            \]</div>
+            <p>これが2つの質点の一般解です。たとえば \(A_+\) だけを選び、残りの3定数を0にすると、両方の質点の余弦の係数は \(A_+/\sqrt2\) です。\(A_-\) だけを選ぶと、質点1では \(A_-/\sqrt2\)、質点2では \(-A_-/\sqrt2\) になります。</p>
+          </li>
+          <li>
+            <h3>4つの定数を選ぶと、出発時の位置と速度が決まる</h3>
+            <p>一般解に \(t=0\) を入れると、余弦は1、正弦は0なので、初めの変位には \(A_+,A_-\) が現れます。速度は一般解を時間で微分して求めます。正弦の微分は \(\omega\cos(\omega t)\) なので、初めの速度には \(\omega_+B_+,\omega_-B_-\) が現れます。</p>
+            <div class="equation">\[
+              \begin{aligned}
+              x_1(0)&=(A_++A_-)/\sqrt2,\\
+              x_2(0)&=(A_+-A_-)/\sqrt2,\\
+              \dot x_1(0)&=(\omega_+B_++\omega_-B_-)/\sqrt2,\\
+              \dot x_2(0)&=(\omega_+B_+-\omega_-B_-)/\sqrt2.
+              \end{aligned}
+            \]</div>
+            <p>実験パネルで出発時の位置と速度を指定したときは、この4式を満たす定数が下の表に入ります。表の \(\lambda\) は \(\omega^2=\kappa/m\) の値です。</p>
           </li>
         </ol>
         <div class="mode-values">
           <table>
-            <caption>現在の設定から求まる値</caption>
+            <caption>現在の設定での振動の速さと一般解の係数</caption>
             <thead><tr><th scope="col">モード</th><th scope="col">λ [s⁻²]</th><th scope="col">ω [rad/s]</th><th scope="col">周期 [s]</th><th scope="col">A [m]</th><th scope="col">B [m]</th></tr></thead>
             <tbody>
               <tr><th scope="row">同位相 ＋</th><td id="plus-lambda">—</td><td id="plus-omega">—</td><td id="plus-period">—</td><td id="plus-A">—</td><td id="plus-B">—</td></tr>
@@ -144,7 +184,7 @@
             </tbody>
           </table>
         </div>
-        <p id="uncoupled" class="notice" hidden>k꜀ = 0 では2質点は力学的に独立し、固有角振動数は等しくなります。基準座標には引き続き同位相・逆位相の直交基底を使います。</p>
+        <p id="uncoupled" class="notice" hidden>k꜀ = 0 では、一方を動かしても他方に力は伝わりません。同位相と逆位相の振動の周期は等しくなります。</p>
       </section>
 
       <section class="lesson-section experiment" id="experiment" tabindex="-1">
@@ -212,7 +252,7 @@
 
             <div class="phase-section">
               <h3>相空間への射影</h3>
-              <p>各グラフは4次元の相空間を2変数へ射影したものです。点が現在の状態、線が直近の軌跡です。</p>
+              <p>運動量は質量と速度の積です。2つの質点の変位と運動量をすべて指定すると、系の状態が決まります。各グラフではその状態を、1組の変位と運動量だけで見ています。点は現在の状態、線はそこに至る軌跡です。</p>
               <div class="phase-grid">
                 <figure class="plot-card"><figcaption class="blue">質点1 <span>x₁ / p₁</span></figcaption><svg id="mass-1" role="img" aria-label="質点1の変位と運動量"></svg><p id="mass-1-read">—</p></figure>
                 <figure class="plot-card"><figcaption class="orange">質点2 <span>x₂ / p₂</span></figcaption><svg id="mass-2" role="img" aria-label="質点2の変位と運動量"></svg><p id="mass-2-read">—</p></figure>
@@ -267,68 +307,84 @@
 
       <section class="lesson-section reading" id="theory">
         <h2>理論解説</h2>
-        <h3>直交変換でエネルギーも分かれる</h3>
-        <p>元の座標で運動量を \(\boldsymbol p=m\dot{\boldsymbol x}\) とすると、エネルギーは \(\boldsymbol p^T\boldsymbol p/(2m)+\boldsymbol x^TK\boldsymbol x/2\) です。第2項を展開すると、外側ばねの \(k(x_1^2+x_2^2)/2\) と中央ばねの \(k_c(x_2-x_1)^2/2\) が現れます。</p>
+        <h3>なぜモードのグラフは楕円になるのか</h3>
+        <p>伸び縮みしたばねには、変形の大きさに応じてエネルギーが蓄えられます。質点が動けば、その速さに応じた運動エネルギーもあります。実験パネルでは、2質点の運動エネルギーと、外側・中央のばねに蓄えられたエネルギーをそれぞれ表示しています。</p>
         <div class="equation">\[
           \begin{aligned}
-          \boldsymbol P&=U^T\boldsymbol p=m\dot{\boldsymbol q},\\
-          E&=\frac{\boldsymbol P^T\boldsymbol P}{2m}+\frac12\boldsymbol q^TD\boldsymbol q
-            =E_++E_-,\\
-          E_\pm&=\frac{P_\pm^2}{2m}+\frac{\kappa_\pm}{2}q_\pm^2,\\
-          \dot E_\pm&=\dot q_\pm(m\ddot q_\pm+\kappa_\pm q_\pm)=0.
+          T &= \tfrac12 m(\dot x_1^2+\dot x_2^2),\\
+          V_{\mathrm{outer}} &= \tfrac12 k(x_1^2+x_2^2),\\
+          V_{\mathrm{coupling}} &= \tfrac12 k_c(x_2-x_1)^2.
           \end{aligned}
         \]</div>
-        <p>正の \(E_\pm\) に対応する \((q_\pm,P_\pm)\) の軌道は楕円で、その半軸はそれぞれ \(\sqrt{2E_\pm/\kappa_\pm}\) と \(\sqrt{2mE_\pm}\) です。\(E_\pm=0\) なら原点に留まります。質点の \((x_i,p_i)\) には二つの基準座標の運動が重なります。異なる角振動数の成分が混ざると、一般には軌道は一つの楕円に収まりません。</p>
-        <h3>うなりを作るのは位相差</h3>
-        <p>質点1だけを \(A\) 変位させて離すと、\(A_\pm=A/\sqrt2\)、\(B_\pm=0\) です。\(\bar\omega=(\omega_-+\omega_+)/2\)、\(\Delta\omega=\omega_- - \omega_+\) とすると、余弦の和と差から次を得ます。</p>
+        <p>ここに \(x_1=(q_++q_-)/\sqrt2\)、\(x_2=(q_+-q_-)/\sqrt2\) を入れてみます。変位を二乗して足すと交差項が打ち消し合い、\(x_1^2+x_2^2=q_+^2+q_-^2\) です。速度についても同じ計算ができます。中央のばねの伸びは \(x_2-x_1=-\sqrt2\,q_-\) です。</p>
+        <p>3つを足した全エネルギーは、同位相の成分だけを含む \(E_+\) と逆位相の成分だけを含む \(E_-\) に分かれます。以下の \(\pm\) は、上の符号同士、または下の符号同士を組み合わせて読む記号です。</p>
         <div class="equation">\[
           \begin{aligned}
-          x_1(t)&=A\cos(\bar\omega t)\cos(\Delta\omega\,t/2),\\
-          x_2(t)&=A\sin(\bar\omega t)\sin(\Delta\omega\,t/2),\\
-          \Delta\omega&=\frac{2k_c/m}{\omega_-+\omega_+}.
+          E&=E_++E_-,\\
+          E_\pm&=\tfrac12 m\dot q_\pm^2+\tfrac12\kappa_\pm q_\pm^2,\\
+          \frac{dE_\pm}{dt}
+            &=\dot q_\pm(m\ddot q_\pm+\kappa_\pm q_\pm)=0.
           \end{aligned}
         \]</div>
-        <p>弱結合 \(k_c/k\ll1\) では \(\Delta\omega\simeq k_c/\sqrt{km}\) です。2モードの位相差が \(\pi\) に達する時刻 \(t=\pi/\Delta\omega\) に、変位波形の包絡線は質点1でゼロ、質点2で最大になります。包絡線の大きさが一巡する周期は \(2\pi/\Delta\omega\) です。各モードのエネルギーは、この間も一定です。</p>
+        <p>最後の括弧は、対角化して得た運動方程式の左辺です。したがって \(E_+\) も \(E_-\) も時間によらず一定です。グラフの縦軸 \(P_\pm=m\dot q_\pm\) を使うと、運動エネルギーの項は \(P_\pm^2/(2m)\) と書けます。横軸 \(q_\pm\) と縦軸 \(P_\pm\) の二乗の重み付き和が一定なので、モードが振動していれば点は楕円を描き、エネルギーが0なら原点に留まります。</p>
+        <h3>うなりでは何が交代するか</h3>
+        <p>二つのモードを同じ初期変位 \(C>0\)、初速度0で始めます。すると \(q_\pm(t)=C\cos(\omega_\pm t)\) です。二つの成分を足す質点1は \(t=0\) に大きさ \(a=\sqrt2\,C\) だけずれ、引く質点2は平衡位置にいます。</p>
+        <p>角振動数の平均を \(\bar\omega=(\omega_-+\omega_+)/2\)、差を \(\Delta\omega=\omega_- -\omega_+\) とおきます。変位の和と差に三角関数の加法定理を使うと、運動の速い変化と遅い変化を読み取れます。</p>
+        <div class="equation">\[
+          \begin{aligned}
+          x_1(t)&=a\cos(\bar\omega t)\cos(\Delta\omega\,t/2),\\
+          x_2(t)&=a\sin(\bar\omega t)\sin(\Delta\omega\,t/2).
+          \end{aligned}
+        \]</div>
+        <p>結合が弱いと二つの角振動数が近づき、\(\Delta\omega\) は小さくなります。たとえば質点1は \(\bar\omega\) で速く振動し、その振れ幅を決める \(|a\cos(\Delta\omega\,t/2)|\) はゆっくり変わります。この振れ幅を時間に沿って結んだ曲線が包絡線です。\(k_c>0\) のとき、\(t=\pi/\Delta\omega\) で質点1の包絡線は0、質点2の包絡線は最大になります。包絡線の大きさが最初の値に戻るまでの時間は \(2\pi/\Delta\omega\) です。「うなり」のプリセットで二つの時間波形を比べてみてください。</p>
       </section>
 
       <section class="lesson-section reading" id="example">
-        <div class="section-heading"><h2>例題：片側の初速度はどのモードを励起するか</h2><button class="accent-button" id="example-load" type="button">片側変位の例を再生 ↑</button></div>
-        <p class="notice">\(m,k,k_c\) は記号のまま扱います。質点1に変位 \(a\) と初速度 \(u\) を与え、質点2は平衡位置で静止させます。座標変換により各質点の変位を求め、結合を切った極限を確かめてください。</p>
+        <div class="section-heading"><h2>例題　片方の質点から運動を始める</h2><button class="accent-button" id="example-load" type="button">片側変位の例を再生 ↑</button></div>
+        <p class="notice">質点1を平衡位置から \(a\) ずらし、初速度 \(u\) を与えます。質点2は平衡位置で静止しています。二つのモードを組み合わせて、この条件を満たす \(x_1(t),x_2(t)\) を求めてください。</p>
         <ol class="worked-steps">
-          <li><h3>初期値を射影する</h3>
-            <p>初期変位は \((a,0)^T\)、初速度は \((u,0)^T\) です。どちらも \(\boldsymbol e_+\)、\(\boldsymbol e_-\) への射影が等しくなります。</p>
+          <li><h3>モードを重ねて質点2を静止させる</h3>
+            <p>\(x_2=(q_+-q_-)/\sqrt2\) なので、時刻0に二つのモードの変位が等しければ \(x_2(0)=0\) です。速度も等しければ \(\dot x_2(0)=0\) になります。そこで両方とも初めの変位を \(C\)、初めの速度を \(V\) と選びます。一般解の係数で書くと \(A_+=A_-=C\)、\(B_+=V/\omega_+\)、\(B_-=V/\omega_-\) です。</p>
             <div class="equation">\[
-              q_\pm(0)=a/\sqrt2,\qquad \dot q_\pm(0)=u/\sqrt2 .
+              q_\pm(t)=C\cos(\omega_\pm t)
+                +\frac{V}{\omega_\pm}\sin(\omega_\pm t).
             \]</div>
+            <p>微分して \(t=0\) とすると \(\dot q_\pm(0)=V\) です。角振動数が違っても同じ初速度が得られるように、正弦の係数には \(1/\omega_\pm\) が入っています。</p>
           </li>
-          <li><h3>各モードを時間発展させる</h3>
-            <p>対角化で得た2本の方程式に初期値を適用します。</p>
-            <div class="equation">\[
-              q_\pm(t)=\frac1{\sqrt2}\left(a\cos\omega_\pm t
-                 +\frac{u}{\omega_\pm}\sin\omega_\pm t\right).
-            \]</div>
-            <p>\(F_\pm(t)=\sqrt2 q_\pm(t)\) と書くと、逆変換から \(x_1=(F_++F_-)/2\)、\(x_2=(F_+-F_-)/2\) です。時刻0では \(F_+(0)=F_-(0)=a\)、\(\dot F_+(0)=\dot F_-(0)=u\) なので、設定した4つの初期値に戻ります。</p>
-          </li>
-          <li><h3>結合を切る極限とエネルギーを確かめる</h3>
-            <p>\(k_c\to0\) では角振動数が一致し、\(F_+=F_-\) となるので質点2は静止します。結合があると質点2にも変位が現れます。たとえば \(a=0\) なら \(\ddot x_2(0)=0\) ですが、運動方程式を時間微分すると \(x_2^{(3)}(0)=k_cu/m\) です。初速度だけを与えた場合、質点2の変位は \(t\) の3次から立ち上がります。</p>
+          <li><h3>質点1の変位と速度を読み取る</h3>
+            <p>質点1では二つの成分を足します。初期変位と初速度はそれぞれ</p>
             <div class="equation">\[
               \begin{aligned}
-              E_\pm &= \frac{mu^2+\kappa_\pm a^2}{4},\\
-              E &= \frac{mu^2}{2}+\frac{k+k_c}{2}a^2.
+              x_1(0)&=(C+C)/\sqrt2=\sqrt2\,C,\\
+              \dot x_1(0)&=(V+V)/\sqrt2=\sqrt2\,V.
               \end{aligned}
             \]</div>
-            <p>再生ボタンは \(u=0\) の例をセットします。実験設定で質点1の初速度も変え、\(k_c=0\) と \(k_c>0\) で質点2の軌道を比較できます。</p>
+            <p>この変位と速度を問題の \(a,u\) に合わせれば、\(C=a/\sqrt2\)、\(V=u/\sqrt2\) です。これで各モードの係数が決まったので、和と差を取って2質点の変位を読み取れます。</p>
+            <div class="equation">\[
+              \begin{aligned}
+              x_1(t)&=\frac a2\{\cos(\omega_+t)+\cos(\omega_-t)\}\\
+                    &\quad+\frac u2\left\{\frac{\sin(\omega_+t)}{\omega_+}
+                       +\frac{\sin(\omega_-t)}{\omega_-}\right\},\\[4pt]
+              x_2(t)&=\frac a2\{\cos(\omega_+t)-\cos(\omega_-t)\}\\
+                    &\quad+\frac u2\left\{\frac{\sin(\omega_+t)}{\omega_+}
+                       -\frac{\sin(\omega_-t)}{\omega_-}\right\}.
+              \end{aligned}
+            \]</div>
+          </li>
+          <li><h3>結合を切って式を確かめる</h3>
+            <p>\(k_c=0\) にすると二つの角振動数が一致します。質点2の式では余弦の項も正弦の項もそれぞれ打ち消し合います。質点2は静止し、質点1だけが単振動します。中央のばねをつなぐと、二つの角振動数が異なるため、時刻が進むにつれて質点2にも変位が現れます。</p>
+            <p>エネルギーも時刻0で確かめられます。運動しているのは質点1だけです。また、左のばねと中央のばねはどちらも変形の大きさが \(|a|\) です。したがって全エネルギーは \(mu^2/2+(k+k_c)a^2/2\) になります。例題のボタンは \(u=0\) の場合を再生します。実験設定で質点1の初速度を変えると、初めの運動エネルギーも変わります。</p>
           </li>
         </ol>
       </section>
 
       <section class="lesson-section reading" id="exercises">
         <h2>院試対策演習</h2>
-        <p>運動方程式の立式から始め、固有値だけでなく固有ベクトルの意味と初期条件への適用まで説明してください。以下のモデルは紙上で扱います。</p>
+        <p>運動方程式の立式から始め、固有値だけでなく固有ベクトルの意味と初期条件への適用まで説明してください。ここからは、本文で扱った2質点の考え方を使う発展問題です。</p>
         <ol class="exercise-list">
           <li><h3>質量が異なる2質点系</h3>
             <p>本文の系で質量を \(m_1,m_2>0\) に変える。\(k,k_c>0\) とする。質量で重み付けした座標を導入して実対称行列を対角化し、両固有角振動数を求めよ。低周波側と高周波側で各質点の変位の符号を比較し、\(m_2\to\infty\) の極限を説明せよ。</p>
-            <details><summary>ヒント</summary><p>\(\boldsymbol y=M^{1/2}\boldsymbol x\) とおく。対角成分を \(d_1,d_2\)、非対角成分を \(-c\) と書けば、\(d_i=(k+k_c)/m_i\)、\(c=k_c/\sqrt{m_1m_2}\) となる。</p></details>
+            <details><summary>ヒント</summary><p>変位 \(x_1,x_2\) をそれぞれ \(\sqrt{m_1},\sqrt{m_2}\) 倍したものを新しい座標にする。これを \(\boldsymbol y=M^{1/2}\boldsymbol x\) と書く。変換後、変位にかかる行列の対角成分を \(d_1,d_2\)、非対角成分を \(-c\) と書けば、\(d_i=(k+k_c)/m_i\)、\(c=k_c/\sqrt{m_1m_2}\) となる。</p></details>
             <details><summary>解答・解説</summary>
               <p>\(M=\operatorname{diag}(m_1,m_2)\) を用い、元の式に左から \(M^{-1/2}\) をかけると \(\ddot{\boldsymbol y}+S\boldsymbol y=0\)、\(S=M^{-1/2}KM^{-1/2}\) を得る。</p>
               <div class="equation">\[
@@ -347,7 +403,7 @@
             </details>
           </li>
           <li><h3>3質点・4ばね系と反射対称性</h3>
-            <p>固定壁の間に質量 \(m\) の質点3個を並べ、隣接する要素を同じばね定数 \(k\) のばね4本で結ぶ。剛性行列を立て、左右反射に関して偶な空間と奇な空間に分解して全固有角振動数とモード形状を求めよ。中央の質点だけを変位させて静かに離したとき、励起されないモードを説明せよ。</p>
+            <p>固定壁の間に質量 \(m\) の質点3個を並べ、隣接する要素を同じばね定数 \(k\) のばね4本で結ぶ。各質点の運動方程式から変位の係数を並べて \(K\) を作れ。左右を入れ替えると元の変位に一致する場合と、符号が反転する場合を考え、全固有角振動数とモード形状を求めよ。中央の質点だけを変位させて静かに離したとき、励起されないモードを説明せよ。</p>
             <details><summary>ヒント</summary><p>奇な変位は \((a,0,-a)^T\)、偶な変位は \((a,b,a)^T\) と書ける。偶な空間では \(a,b\) に対する2本の式を解く。</p></details>
             <details><summary>解答・解説</summary>
               <div class="equation">\[
@@ -366,7 +422,7 @@
             </details>
           </li>
           <li><h3>固定端の \(N\) 質点鎖と連続体極限</h3>
-            <p>等質量 \(m\)、等ばね定数 \(k\) の固定端鎖を \(N\) 質点に拡張する。剛性行列の成分表示と固定端条件から正弦型の固有ベクトルを構成し、全固有角振動数を求めよ。格子間隔を \(h=L/(N+1)\) とし、線密度 \(\rho\) と波速 \(c\) を一定に保つため \(m=\rho h,\ k=\rho c^2/h\) とするとき、モード番号を固定した極限を求めよ。</p>
+            <p>等質量 \(m\)、等ばね定数 \(k\) の固定端鎖を \(N\) 質点に拡張する。各質点について運動方程式を書き、両端の変位が0になる条件から正弦型の固有ベクトルを構成し、全固有角振動数を求めよ。格子間隔を \(h=L/(N+1)\) とし、線密度 \(\rho\) と波速 \(c\) を一定に保つため \(m=\rho h,\ k=\rho c^2/h\) とするとき、モード番号を固定した極限を求めよ。</p>
             <details><summary>ヒント</summary><p>仮想成分 \(u_0=u_{N+1}=0\) を置くと、\((K\boldsymbol u)_j=k(2u_j-u_{j-1}-u_{j+1})\)。固有値を \(\kappa\) とし、漸化式 \(u_{j+1}=(2-\kappa/k)u_j-u_{j-1}\) の特性方程式を考える。</p></details>
             <details><summary>解答・解説</summary>
               <p>\(s=\kappa/k\) とおくと、固有値方程式は二階の漸化式になる。\(s=2-2\cos\theta\)、\(0<\theta<\pi\) の範囲では、その特性方程式は次のように因数分解できる。</p>
@@ -401,11 +457,11 @@
                 \Omega&=\sqrt{k_c/\mu}.
                 \end{aligned}
               \]</div>
-              <p>\(X=(m_1x_1+m_2x_2)/M_{\rm tot}\) と \(r=x_2-x_1\) を連立して、\(x_1=X-m_2r/M_{\rm tot}\)、\(x_2=X+m_1r/M_{\rm tot}\) を得る。剛性行列は \((1,1)^T\) を零に写すため、一様な並進には復元力が働かない。零モードでは重心は等速で移動し、全運動量 \(M_{\rm tot}\dot X\) が保存する。</p>
+              <p>\(X=(m_1x_1+m_2x_2)/M_{\rm tot}\) と \(r=x_2-x_1\) を連立して、\(x_1=X-m_2r/M_{\rm tot}\)、\(x_2=X+m_1r/M_{\rm tot}\) を得る。両方を同じ距離だけ動かしても、中央のばねの長さは一定である。この変位 \((1,1)^T\) に対して力は0なので、対応する固有値は0となる。零モードでは重心は等速で移動し、全運動量 \(M_{\rm tot}\dot X\) が保存する。</p>
             </details>
           </li>
           <li><h3>ばねを1本加えると固有角振動数はどう変わるか</h3>
-            <p>正定値の質量行列 \(M\) と剛性行列 \(K\) を持つ系に、質点 \(i,j\) を直接つなぐばねを1本加える。そのばね定数を \(b>0\) とする。最小固有角振動数が下がらないことを示せ。元の最小固有値が単純な場合に等号が成立する条件も求めよ。</p>
+            <p>運動方程式を \(M\ddot{\boldsymbol x}+K\boldsymbol x=\boldsymbol 0\) と書ける系を考える。\(M,K\) は実対称で正定値とする。この系の質点 \(i,j\) を直接つなぐばねを1本加える。そのばね定数を \(b>0\) とする。最小固有角振動数が下がらないことを示せ。元の最小固有値に対応する独立なモードが1つだけのとき、最小固有角振動数が等しくなる条件も求めよ。</p>
             <details><summary>ヒント</summary>
               <div class="equation">\[
                 \omega_{\min}^2=\min_{\boldsymbol u\ne0}
@@ -419,7 +475,7 @@
                 R_{\rm new}(\boldsymbol u)=R_{\rm old}(\boldsymbol u)
                   +\frac{b(u_i-u_j)^2}{\boldsymbol u^TM\boldsymbol u}.
               \]</div>
-              <p>分母は正で追加項は非負だから、最小値を取っても \(\omega_{\rm new,min}^2\ge\omega_{\rm old,min}^2\) となる。等号なら新しい最小化ベクトルは元の商も最小にし、追加項は0になる。元の最小固有値が単純なら、元の最小モードで \(u_i=u_j\) が必要である。逆にその条件を満たすなら同じベクトルで商が元の最小値を達成するため、等号になる。</p>
+              <p>分母は正で追加項は非負だから、最小値を取っても \(\omega_{\rm new,min}^2\ge\omega_{\rm old,min}^2\) となる。等号なら新しい最小化ベクトルは元の商も最小にし、追加項は0になる。元の最小モードが1つだけなら、元の最小モードで \(u_i=u_j\) が必要である。逆にその条件を満たすなら同じベクトルで商が元の最小値を達成するため、等号になる。</p>
             </details>
           </li>
         </ol>
