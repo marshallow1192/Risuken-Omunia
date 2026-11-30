@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="2質点・3ばね系の固有モード、うなり、相空間を解析解から学ぶインタラクティブな力学教材。">
+  <title>連成振動 | 物理シミュレーション | りすけん Omunia</title>
+  <link rel="icon" href="../../../img/favicon.png" type="image/png">
+  <link rel="stylesheet" href="../../physics.css">
+  <script src="../../math-config.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <script type="module" src="./lab.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#main">本文へ</a>
+  <div class="sitebar">
+    <div class="wrap sitebar-inner">
+      <a class="brand" href="../../../index.html">りすけん <strong>Omunia</strong></a>
+      <a href="../../index.html">物理シミュレーション</a>
+    </div>
+  </div>
+  <main id="main">
+    <div class="wrap">
+      <nav class="crumb" aria-label="パンくず">
+        <a href="../../index.html">物理シミュレーション</a><span aria-hidden="true">/</span><span>古典力学</span>
+      </nav>
+      <header class="hero">
+        <div>
+          <p class="kicker">CLASSICAL MECHANICS</p>
+          <h1>連成振動</h1>
+          <p class="hero-en" lang="en">Coupled Oscillations</p>
+          <p class="hero-copy">ばねでつながれた2つの質点。その運動を2つの固有モードに分け、うなりやエネルギー保存を観察します。</p>
+          <a class="primary-link" href="#experiment">シミュレーションへ <span aria-hidden="true">↓</span></a>
+        </div>
+        <figure class="hero-figure">
+          <svg viewBox="0 0 404 208" role="img" aria-labelledby="hero-title">
+            <title id="hero-title">左の壁と質点1、質点1と質点2、質点2と右の壁をばねがつなぐ</title>
+            <path class="hero-grid" d="M0 42H404 M0 84H404 M0 126H404 M0 168H404 M40 0V208 M81 0V208 M121 0V208 M162 0V208 M202 0V208 M242 0V208 M283 0V208 M323 0V208 M364 0V208"/>
+            <path class="hero-wall" d="M24 67v74 M380 67v74 M17 75l7-7 M17 89l7-7 M17 103l7-7 M17 117l7-7 M17 131l7-7 M380 75l7-7 M380 89l7-7 M380 103l7-7 M380 117l7-7 M380 131l7-7"/>
+            <path class="hero-spring" d="M24 104h9l6-9 8 18 8-18 8 18 8-18 8 18 8-18 8 18 6-9h13 M156 104h9l6-9 8 18 8-18 8 18 8-18 8 18 8-18 8 18 8-18 7 9h6 M290 104h10l6-9 8 18 8-18 8 18 8-18 8 18 8-18 8 18 6-9h12"/>
+            <rect x="114" y="83" width="42" height="42" rx="8" class="mass-square first"/>
+            <rect x="248" y="83" width="42" height="42" rx="8" class="mass-square second"/>
+            <g class="hero-svg-label" text-anchor="middle">
+              <text x="68" y="76">k</text><text x="202" y="76">k꜀</text><text x="335" y="76">k</text>
+              <text x="135" y="109">m₁</text><text x="269" y="109">m₂</text>
+            </g>
+            <path class="hero-wall" d="M301 163h52m-6-5 6 5-6 5"/>
+            <text class="hero-svg-label" x="293" y="167" text-anchor="end">+x</text>
+          </svg>
+          <figcaption>固定壁 · 等しい質量 m · ばね3本</figcaption>
+        </figure>
+      </header>
+      <nav class="chapter-nav" aria-label="教材内の目次">
+        <a href="#equations">運動方程式</a><a href="#solution">固有モードと一般解</a><a href="#experiment">シミュレーション</a><a href="#theory">理論解説</a><a href="#example">例題</a><a href="#exercises">練習問題</a>
+      </nav>
+
+      <section class="lesson-section" id="equations">
+        <h2>運動方程式</h2>
+        <p>質量 \(m\) の2質点が、固定壁の間を水平に運動します。外側のばね定数は左右とも \(k\)、中央は \(k_c\)。摩擦と外力はありません。各質点の平衡位置からの変位を \(x_1,x_2\) とし、右向きを正とします。結合ばねの伸びは \(x_2-x_1\)、運動量は \(p_i=m\dot x_i\) です。</p>
+        <div class="equation-grid">
+          <div class="equation"><h3>各質点に働く力</h3>
+            \[\begin{aligned}
+            m\ddot{x}_1&=-kx_1+k_c(x_2-x_1),\\
+            m\ddot{x}_2&=-kx_2-k_c(x_2-x_1).
+            \end{aligned}\]
+          </div>
+          <div class="equation"><h3>行列表現</h3>
+            \[\begin{aligned}M\ddot{\boldsymbol x}+K\boldsymbol x&=0,\qquad M=mI,\\
+            K&=\begin{pmatrix}k+k_c&-k_c\\-k_c&k+k_c\end{pmatrix}.\end{aligned}\]
+          </div>
+        </div>
+        <p class="muted">剛性行列 \(K\) の非対角項 \(-k_c\) が、もう一方の質点の変位を式に結びつけます。SI 単位を用い、\(m,k>0,\ k_c\ge0\) とします。</p>
+      </section>
+
+      <section class="lesson-section" id="solution">
+        <h2>固有モードと一般解</h2>
+        <p>\(\boldsymbol x=\boldsymbol a\cos(\omega t+\phi)\) を代入すると \(K\boldsymbol a=\omega^2 M\boldsymbol a\) です。非自明な解の条件は、次の行列式が0になることです。</p>
+        <div class="equation">\[\begin{aligned}
+          \det(K-\omega^2 M)&=(k+k_c-m\omega^2)^2-k_c^2\\
+          &=0.
+        \end{aligned}\]</div>
+        <div class="mode-grid">
+          <article class="mode-card plus"><h3>同位相 <span>＋</span></h3>
+            <div class="math-scroll">\[\omega_+=\sqrt{k/m},\quad \boldsymbol e_+=\tfrac{1}{\sqrt 2}(1,1)^{T}.\]</div>
+            <p>2質点が同じ方向に動き、結合ばねの長さは一定。</p>
+          </article>
+          <article class="mode-card minus"><h3>逆位相 <span>−</span></h3>
+            <div class="math-scroll">\[\omega_-=\sqrt{(k+2k_c)/m},\quad \boldsymbol e_-=\tfrac{1}{\sqrt 2}(1,-1)^{T}.\]</div>
+            <p>2質点が反対方向に動き、結合ばねが伸縮。</p>
+          </article>
+        </div>
+        <p>\(q_\pm=(x_1\pm x_2)/\sqrt{2}\) に移ると \(\ddot q_\pm+\omega_\pm^2 q_\pm=0\) です。各モードの角振動数の2乗が固有値 \(\lambda_\pm\) です。</p>
+        <div class="equation main-equation">
+          \[\begin{aligned}
+          q_\pm(t)&=A_\pm\cos(\omega_\pm t)+B_\pm\sin(\omega_\pm t),\\
+          A_\pm&=\frac{x_{10}\pm x_{20}}{\sqrt2},\\
+          B_\pm=\frac{v_{10}\pm v_{20}}{\sqrt2\,\omega_\pm},\\
+          x_1(t)&=\frac{q_+(t)+q_-(t)}{\sqrt2},\\
+          x_2(t)&=\frac{q_+(t)-q_-(t)}{\sqrt2}.
+          \end{aligned}\]
+        </div>
+        <div class="mode-values">
+          <table>
+            <caption>現在の設定から求まる値</caption>
+            <thead><tr><th scope="col">モード</th><th scope="col">λ [s⁻²]</th><th scope="col">ω [rad/s]</th><th scope="col">周期 [s]</th><th scope="col">A [m]</th><th scope="col">B [m]</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">同位相 ＋</th><td id="plus-lambda">—</td><td id="plus-omega">—</td><td id="plus-period">—</td><td id="plus-A">—</td><td id="plus-B">—</td></tr>
+              <tr><th scope="row">逆位相 −</th><td id="minus-lambda">—</td><td id="minus-omega">—</td><td id="minus-period">—</td><td id="minus-A">—</td><td id="minus-B">—</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p id="uncoupled" class="notice" hidden>k꜀ = 0 では2質点は力学的に独立し、固有角振動数は等しくなります。基準座標には引き続き同位相・逆位相の直交基底を使います。</p>
+      </section>
+
+      <section class="lesson-section experiment" id="experiment" tabindex="-1">
+        <div class="section-heading"><div><p class="kicker">INTERACTIVE LAB</p><h2>動かして確かめる</h2></div><span class="status" id="play-status" role="status">一時停止</span></div>
+        <p>プリセットを選ぶと時刻0から再生します。手動で設定を変えると、新しい初期値問題として時刻0で停止します。</p>
+        <noscript><p class="notice">シミュレーションの操作には JavaScript が必要です。</p></noscript>
+        <div class="preset-strip" aria-label="固有モードのプリセット">
+          <button type="button" data-preset="plus" class="preset plus" aria-pressed="false">
+            <strong>同位相</strong><span id="preset-plus-frequency">—</span>
+          </button>
+          <button type="button" data-preset="minus" class="preset minus" aria-pressed="false">
+            <strong>逆位相</strong><span id="preset-minus-frequency">—</span>
+          </button>
+          <button type="button" data-preset="beat" class="preset" aria-pressed="false">
+            <strong>うなり</strong><span>弱結合にして片方を変位</span>
+          </button>
+        </div>
+        <div class="lab-layout">
+          <div class="visual-column">
+            <figure class="apparatus">
+              <div class="apparatus-head"><h3>実空間</h3><span id="clock">0.000 s</span></div>
+              <svg viewBox="0 0 720 190" role="img" aria-labelledby="apparatus-title">
+                <title id="apparatus-title">固定壁・ばね・質点の運動。現在の変位は図の下に表示します。</title>
+                <path class="spring-equilibrium" d="M246 45V150 M474 45V150"/>
+                <text x="246" y="36" text-anchor="middle" class="diagram-label">平衡位置 1</text>
+                <text x="474" y="36" text-anchor="middle" class="diagram-label">平衡位置 2</text>
+                <path class="spring-wall" d="M44 56v92 M676 56v92 M33 65l11-10 M33 82l11-10 M33 99l11-10 M33 116l11-10 M33 133l11-10 M33 150l11-10 M676 65l11-10 M676 82l11-10 M676 99l11-10 M676 116l11-10 M676 133l11-10 M676 150l11-10"/>
+                <path id="spring-left" class="spring"/>
+                <path id="spring-mid" class="spring middle"/>
+                <path id="spring-right" class="spring"/>
+                <g id="spring-mass-1">
+                  <rect class="mass-square first" x="-25" y="77" width="50" height="50" rx="9"/>
+                  <text class="mass-label" x="0" y="110" text-anchor="middle">m₁</text>
+                </g>
+                <g id="spring-mass-2">
+                  <rect class="mass-square second" x="-25" y="77" width="50" height="50" rx="9"/>
+                  <text class="mass-label" x="0" y="110" text-anchor="middle">m₂</text>
+                </g>
+                <path class="spring-wall" d="M581 166h64m-8-6 8 6-8 6"/>
+                <text x="569" y="172" text-anchor="end" class="diagram-label">+x</text>
+              </svg>
+              <dl class="apparatus-readout">
+                <div class="blue"><dt>質点1 · x₁</dt><dd id="displacement-1">—</dd></div>
+                <div class="orange"><dt>質点2 · x₂</dt><dd id="displacement-2">—</dd></div>
+                <div><dt>結合ばね · x₂ − x₁</dt><dd id="extension">—</dd></div>
+              </dl>
+              <figcaption id="drawing-scale"></figcaption>
+            </figure>
+
+            <div class="time-panel">
+              <div class="time-buttons">
+                <button type="button" id="play">▶ 再生</button>
+                <button type="button" id="pause" disabled>一時停止</button>
+                <button type="button" id="rewind">最初に戻る</button>
+                <button type="button" id="back-step" aria-label="0.01秒戻る">−0.01 s</button>
+                <button type="button" id="next-step" aria-label="0.01秒進む">+0.01 s</button>
+              </div>
+              <div class="seek-row"><label for="seek">時刻 [s]</label><input type="range" id="seek" min="0" max="12" step="0.001" value="0"></div>
+              <div class="time-options">
+                <label>再生速度 <select id="speed"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label>
+                <label>表示区間 [s] <input type="number" id="duration" min="1" max="3600" step=".01" value="12"></label>
+                <a class="settings-jump" href="#lab-settings">実験設定へ ↓</a>
+              </div>
+            </div>
+
+            <div class="phase-section">
+              <h3>相空間への射影</h3>
+              <p>各グラフは4次元の相空間を2変数へ射影したものです。点が現在の状態、線が直近の軌跡です。</p>
+              <div class="phase-grid">
+                <figure class="plot-card"><figcaption class="blue">質点1 <span>x₁ / p₁</span></figcaption><svg id="mass-1" role="img" aria-label="質点1の変位と運動量"></svg><p id="mass-1-read">—</p></figure>
+                <figure class="plot-card"><figcaption class="orange">質点2 <span>x₂ / p₂</span></figcaption><svg id="mass-2" role="img" aria-label="質点2の変位と運動量"></svg><p id="mass-2-read">—</p></figure>
+                <figure class="plot-card"><figcaption class="green">同位相 <span>q₊ / P₊</span></figcaption><svg id="mode-plus" role="img" aria-label="同位相モードの基準座標と基準運動量"></svg><p id="mode-plus-read">—</p></figure>
+                <figure class="plot-card"><figcaption class="purple">逆位相 <span>q₋ / P₋</span></figcaption><svg id="mode-minus" role="img" aria-label="逆位相モードの基準座標と基準運動量"></svg><p id="mode-minus-read">—</p></figure>
+              </div>
+            </div>
+            <details class="wave-card" id="wave-details" open>
+              <summary>変位の時間波形</summary>
+              <div class="wave-options">
+                <p id="wave-legend"><span class="blue">━ x₁</span> <span class="orange">┄ x₂</span></p>
+                <label>範囲 <select id="wave-window"><option value="all">表示区間全体</option><option value="close">時刻付近</option></select></label>
+              </div>
+              <svg id="wave-plot" role="img" aria-label="2質点の変位と現在時刻"></svg>
+              <p id="wave-note" class="muted"></p>
+            </details>
+          </div>
+          <aside class="settings-column" aria-label="実験設定とエネルギー">
+            <section class="settings-card" id="lab-settings" tabindex="-1">
+              <div class="settings-head"><h3>実験設定</h3><span id="preset-name">カスタム</span></div>
+              <fieldset><legend>物理パラメータ</legend>
+                <div class="field" id="field-m"></div><div class="field" id="field-k"></div><div class="field" id="field-kc"></div>
+              </fieldset>
+              <fieldset><legend>初期条件</legend>
+                <div class="field" id="field-x10"></div><div class="field" id="field-x20"></div>
+                <div class="field" id="field-v10"></div><div class="field" id="field-v20"></div>
+              </fieldset>
+              <p class="muted" id="initial-momentum"></p>
+              <p class="beat-readout">うなり周期 <strong id="beat-period">—</strong></p>
+              <button type="button" id="reset">全設定リセット</button>
+            </section>
+            <section class="settings-card energy-card">
+              <h3>エネルギー</h3>
+              <p class="energy-total">全エネルギー E <strong><span data-energy="total">—</span> J</strong></p>
+              <div class="energy-bar" aria-hidden="true"><span class="kinetic" data-segment="kinetic"></span><span class="outer" data-segment="outer"></span><span class="coupling" data-segment="coupling"></span></div>
+              <dl class="energy-list">
+                <div><dt><i class="kinetic"></i>運動 T</dt><dd><span data-energy="kinetic">—</span> J</dd></div>
+                <div><dt><i class="outer"></i>外側ばね V</dt><dd><span data-energy="outer">—</span> J</dd></div>
+                <div><dt><i class="coupling"></i>結合ばね V</dt><dd><span data-energy="coupling">—</span> J</dd></div>
+              </dl>
+              <div class="energy-bar" aria-hidden="true"><span class="mode-p" data-segment="plusEnergy"></span><span class="mode-m" data-segment="minusEnergy"></span></div>
+              <dl class="energy-list">
+                <div><dt><i class="mode-p"></i>同位相 E₊</dt><dd><span data-energy="plusEnergy">—</span> J</dd></div>
+                <div><dt><i class="mode-m"></i>逆位相 E₋</dt><dd><span data-energy="minusEnergy">—</span> J</dd></div>
+                <div><dt>保存誤差 δE</dt><dd><span data-energy="error">—</span> J</dd></div>
+                <div><dt>相対誤差 |δE| / E(0)</dt><dd data-energy="relativeError">—</dd></div>
+              </dl>
+            </section>
+          </aside>
+        </div>
+      </section>
+
+      <section class="lesson-section reading" id="theory">
+        <h2>理論解説</h2>
+        <h3>なぜ基準座標の軌道は楕円になるか</h3>
+        <p>固有ベクトルを列とする直交行列 \(U=(\boldsymbol e_+,\boldsymbol e_-)\) で左から \(U^T\) をかけると、\(U^TMU=mI\)、\(U^TKU=\operatorname{diag}(k,k+2k_c)\) です。初期変位と初速度の両方を \(U^T\) で変換し、二つの独立した単振動を得ます。</p>
+        <div class="equation">
+          \[\begin{aligned}
+          P_\pm &= m\dot q_\pm = (p_1\pm p_2)/\sqrt2,\\
+          \dot q_\pm &=-A_\pm\omega_\pm\sin(\omega_\pm t)
+                      +B_\pm\omega_\pm\cos(\omega_\pm t),\\
+          E_\pm&=\frac{P_\pm^2}{2m}+\frac{m\omega_\pm^2}{2}q_\pm^2.
+          \end{aligned}\]
+        </div>
+        <p>各 \(E_\pm\) は一定なので、励起されたモードは \((q_\pm,P_\pm)\) 面で楕円を描きます。非励起モードは原点に留まります。各質点の \((x_i,p_i)\) には異なる速さの回転が重なり、一般には単一の楕円になりません。</p>
+        <h3>弱結合とうなり</h3>
+        <p>質点1だけを \(A\) 変位させ、静かに離すと \(A_+=A_-=A/\sqrt2,\ B_\pm=0\) です。 \(\bar\omega=(\omega_++\omega_-)/2\)、\(\Delta\omega=\omega_- -\omega_+\) とおき、余弦の和と差を積に直します。</p>
+        <div class="equation">
+          \[\begin{aligned}
+          x_1 &=\tfrac A2(\cos\omega_+t+\cos\omega_-t)\\
+              &=A\cos(\bar\omega t)\cos(\Delta\omega\,t/2),\\
+          x_2 &=\tfrac A2(\cos\omega_+t-\cos\omega_-t)\\
+              &=A\sin(\bar\omega t)\sin(\Delta\omega\,t/2).
+          \end{aligned}\]
+        </div>
+        <p>速い振動を包む振幅がゆっくり交代します。最初の包絡線の交代は \(\pi/\Delta\omega\)、元の質点に戻る周期は \(2\pi/\Delta\omega\) です。これは包絡線の周期であり、強結合で各質点のエネルギーが厳密に全交換されるとは限りません。</p>
+        <h3>保存量を二通りに計算する</h3>
+        <div class="equation">
+          \[\begin{aligned}
+          E &= \underbrace{\frac{p_1^2+p_2^2}{2m}}_{T}
+             +\underbrace{\frac{k}{2}(x_1^2+x_2^2)}_{V_{\rm outer}}
+             +\underbrace{\frac{k_c}{2}(x_2-x_1)^2}_{V_{\rm coupling}}\\
+            &= E_++E_-.
+          \end{aligned}\]
+        </div>
+        <p>運動方程式に沿って微分すると \(\dot E=0\) です。直交変換は変位と運動量の二乗和を保ち、結合ばねの伸びは \(-\sqrt2q_-\) です。うなりで変わるのは各質点の振幅で、\(E_+,E_-\) は個別に保存されます。表示の \(\delta E=E(t)-E(0)\) は浮動小数点の丸めの目安です。</p>
+      </section>
+
+      <section class="lesson-section reading" id="example">
+        <div class="section-heading"><h2>例題：固有値から運動を求める</h2><button class="accent-button" id="example-load" type="button">例題の設定で再生 ↑</button></div>
+        <p class="notice">\(m=1.0\,\mathrm{kg}\)、\(k=4.0\,\mathrm{N/m}\)、\(k_c=6.0\,\mathrm{N/m}\)。\(x_1(0)=0.10\,\mathrm{m},\ x_2(0)=0\) で静かに離す。固有モード、変位、全エネルギーを求めよ。</p>
+        <ol class="worked-steps">
+          <li><h3>運動方程式を立てる</h3>
+            <p>\(m=1\) で割ると、対角成分は \(k+k_c=10\)、非対角成分は \(-k_c=-6\) です。</p>
+            <div class="equation">\[\begin{aligned}\ddot x_1+10x_1-6x_2&=0,\\ \ddot x_2+10x_2-6x_1&=0.\end{aligned}\qquad
+              M^{-1}K=\begin{pmatrix}10&-6\\-6&10\end{pmatrix}.\]</div>
+          </li>
+          <li><h3>固有値と固有ベクトルを得る</h3>
+            <div class="equation">\[\begin{aligned}0&=\det(M^{-1}K-\lambda I)\\ &=(10-\lambda)^2-36\\ &=(\lambda-4)(\lambda-16).\end{aligned}\]</div>
+            <p>\(\lambda=4\) を代入すると \(6a_1-6a_2=0\)、\(\lambda=16\) なら \(-6a_1-6a_2=0\)。単位長さに正規化すると \(\boldsymbol e_\pm=(1,\pm1)^T/\sqrt2\) となり、角振動数は \(\omega_+=2,\ \omega_-=4\ \mathrm{rad/s}\) です。</p>
+          </li>
+          <li><h3>基準座標に初期条件を写す</h3>
+            <p>\(q_\pm(0)=0.10/\sqrt2\)、\(\dot q_\pm(0)=0\)。したがって両モードの \(B\) は0です。</p>
+            <div class="equation">\[\begin{aligned}q_+(t)&=\frac{0.10}{\sqrt2}\cos(2t),\\ q_-(t)&=\frac{0.10}{\sqrt2}\cos(4t).\end{aligned}\]</div>
+          </li>
+          <li><h3>質点の変位と運動量に戻す</h3>
+            <div class="equation">\[\begin{aligned}
+              x_1&=0.05\{\cos(2t)+\cos(4t)\},\\ x_2&=0.05\{\cos(2t)-\cos(4t)\},\\
+              p_1&=-0.10\sin(2t)-0.20\sin(4t),\\ p_2&=-0.10\sin(2t)+0.20\sin(4t).
+            \end{aligned}\]</div>
+            <p>\(t=\pi/4\ \mathrm{s}\) では、変位は \((-0.05,0.05)\ \mathrm{m}\)、運動量はともに \(-0.10\ \mathrm{kg\,m/s}\) です。シークして各相空間の点と比べてください。</p>
+          </li>
+          <li><h3>エネルギーを検算する</h3>
+            <div class="equation">\[\begin{aligned}
+              E(0)&=\tfrac12\cdot4(0.10^2+0^2)+\tfrac12\cdot6(0-0.10)^2\\
+              &=0.020+0.030=0.050\ \mathrm J,\\
+              E_+&=\tfrac12\cdot1\cdot2^2(0.10/\sqrt2)^2=0.010\ \mathrm J,\\
+              E_-&=\tfrac12\cdot1\cdot4^2(0.10/\sqrt2)^2=0.040\ \mathrm J .
+            \end{aligned}\]</div>
+            <p>シミュレーションのエネルギーバーで \(E_++E_-=E\) が時刻によらず保たれることを確かめてください。</p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="lesson-section reading" id="exercises">
+        <h2>発展練習問題</h2>
+        <p>まず紙とペンで解き、必要に応じてヒントと解答を開いてください。</p>
+        <ol class="exercise-list">
+          <li><h3>同位相モードと中央ばね</h3>
+            <p>\(m=2\,\mathrm{kg}\)、\(k=8\,\mathrm{N/m}\)、\(k_c=5\,\mathrm{N/m}\)。2質点を同じ方向に \(0.08\,\mathrm m\) 変位させ、静かに離す。固有角振動数、各質点の運動、中央ばねの伸びを求めよ。</p>
+            <details><summary>ヒント</summary><p>\(q_-(0)\) と \(\dot q_-(0)\) を求めてください。</p></details>
+            <details><summary>解答・解説</summary>
+              <p>\(\omega_+=\sqrt{8/2}=2\)、\(\omega_-=\sqrt{(8+10)/2}=3\ \mathrm{rad/s}\)。逆位相モードは初期値がともに0なので \(q_-(t)=0\) です。</p>
+              <div class="equation">\[x_1(t)=x_2(t)=0.08\cos(2t)\ \mathrm m,\qquad x_2-x_1=0.\]</div>
+            </details>
+          </li>
+          <li><h3>初速度で逆位相を励起する</h3>
+            <p>例題と同じ \(m,k,k_c\) で、初期変位をともに0、初速度を \(v_{10}=0.40\,\mathrm{m/s}\)、\(v_{20}=-0.40\,\mathrm{m/s}\) とする。変位と全エネルギーを求めよ。</p>
+            <details><summary>ヒント</summary><p>\(B_-=\dot q_-(0)/\omega_-\) を使います。</p></details>
+            <details><summary>解答・解説</summary>
+              <p>同位相の初期値はともに0です。\(\dot q_-(0)=0.80/\sqrt2\)、\(q_-=(0.20/\sqrt2)\sin(4t)\) より、</p>
+              <div class="equation">\[\begin{aligned}x_1&=0.10\sin(4t),\quad x_2=-x_1,\\ E&=\tfrac12(0.40^2+(-0.40)^2)=0.16\ \mathrm J.\end{aligned}\]</div>
+              <p>初期変位が0なので、初めのエネルギーはすべて運動エネルギーです。</p>
+            </details>
+          </li>
+          <li><h3>観測からばね定数を推定する</h3>
+            <p>\(m=1.5\,\mathrm{kg}\) の系で \(\omega_+=3,\ \omega_-=5\ \mathrm{rad/s}\) を観測した。\(k,k_c\) を求めよ。</p>
+            <details><summary>ヒント</summary><p>固有角振動数の式を2乗し、差を取ります。</p></details>
+            <details><summary>解答・解説</summary>
+              <div class="equation">\[\begin{aligned}
+              k&=m\omega_+^2=1.5\cdot9=13.5\ \mathrm{N/m},\\
+              k_c&=\frac m2(\omega_-^2-\omega_+^2)=\frac{1.5}{2}(25-9)=12.0\ \mathrm{N/m}.
+              \end{aligned}\]</div>
+            </details>
+          </li>
+          <li><h3>弱結合とうなり</h3>
+            <p>\(m=1\,\mathrm{kg}\)、\(k=100\,\mathrm{N/m}\)、\(k_c=2\,\mathrm{N/m}\)。質点1を変位 \(A\) から静かに離す。最初の包絡線の交代時刻を求め、\(k_c/k\ll1\) の近似を導け。</p>
+            <details><summary>ヒント</summary><p>余弦の和・差を積に変換し、\(\sqrt{1+\varepsilon}\simeq 1+\varepsilon/2\) を使います。</p></details>
+            <details><summary>解答・解説</summary>
+              <p>\(\omega_+=10\,\mathrm{rad/s}\)、\(\omega_-=\sqrt{104}\simeq10.1980\,\mathrm{rad/s}\)。最初の交代は \(\pi/(\sqrt{104}-10)\simeq15.86\,\mathrm s\)、うなり周期は約 \(31.73\,\mathrm s\) です。</p>
+              <div class="equation">\[\begin{aligned}\omega_-&=\omega_+\sqrt{1+2k_c/k}\\ &\simeq\omega_+(1+k_c/k),\\
+              \Delta\omega&\simeq\frac{k_c}{\sqrt{km}}.\end{aligned}\]</div>
+              <p>したがって交代時刻は \(\pi\sqrt{km}/k_c\)、うなり周期はその2倍と近似できます。</p>
+            </details>
+          </li>
+          <li><h3>モードエネルギーの保存を証明する</h3>
+            <p>元の座標での全エネルギーを \(E_++E_-\) と表し、各モードのエネルギーが保存することを示せ。</p>
+            <details><summary>ヒント</summary><p>変位の二乗和、運動量の二乗和、結合ばねの伸びを逆変換で表します。</p></details>
+            <details><summary>解答・解説</summary>
+              <div class="equation">\[\begin{aligned}
+              x_1^2+x_2^2&=q_+^2+q_-^2,\quad (x_2-x_1)^2=2q_-^2,\\
+              p_1^2+p_2^2&=P_+^2+P_-^2,\\
+              E&=\left(\frac{P_+^2}{2m}+\frac{k}{2}q_+^2\right)+
+              \left(\frac{P_-^2}{2m}+\frac{k+2k_c}{2}q_-^2\right).
+              \end{aligned}\]</div>
+              <p>各括弧は \(E_\pm\) です。\(P_\pm=m\dot q_\pm\) より \(\dot E_\pm=m\dot q_\pm(\ddot q_\pm+\omega_\pm^2q_\pm)=0\) です。</p>
+            </details>
+          </li>
+        </ol>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="wrap"><a href="../../index.html">← 物理シミュレーション一覧</a><span>理数工学研究会 Omunia</span></div></footer>
+</body>
+</html>
